@@ -345,6 +345,16 @@ module FortIO::Namelist
                 ',', 
                 nil
               ]
+            elsif @s.match?(/\A[tf](?!\w)/i) and not @s.match?(/\A[tf][ \t]*=/i)
+              ###
+              ### A bare t or f that is not being assigned to is a logical
+              ### value (see below), so it is the last value of this list
+              ### and not the name of the next variable.
+              ###
+              return [
+                ',',
+                nil
+              ]
             elsif @s.match?(/\A[a-z]\w*/i) or @s.match?(/\A[\&\$\/\!]/)
               return [
                 :COMMA, 

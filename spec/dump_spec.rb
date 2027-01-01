@@ -19,6 +19,23 @@ HERE
     is_asserted_by { FortIO::Namelist.parse(output) == root }
   end
 
+  example "arrays of logicals in the short format can be read back" do
+    root = {example: {flags: [true, false], last: [false, true, false]}}
+    output = FortIO::Namelist.dump(root, logical_format: 'short')
+
+    answer = <<HERE
+&example
+  flags = t, f,
+  last  = f, t, f
+/
+HERE
+
+    is_asserted_by { output == answer }
+    is_asserted_by { FortIO::Namelist.parse(output) == root }
+    output = FortIO::Namelist.dump(root, logical_format: 'short', uppercase: true, separator: "nl")
+    is_asserted_by { FortIO::Namelist.parse(output) == root }
+  end
+
   example "dumping float" do 
     root = {example: {v1: 1.234567890123456, v2: 0.123456789012345, v3: 1.234567890123456e10}}
     output = FortIO::Namelist.dump(root)

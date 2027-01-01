@@ -104,6 +104,29 @@ describe "FortIO::Namelist" do
     is_asserted_by { nml[:example][:v1] == ["a","b","c"]  }
   end
 
+  example "array of logicals written as bare t and f" do
+    input = %{
+&example
+  v1 = t, f
+  v2 = .true., .t, t, T        ! logical true
+  v3 = .false., .f, f, F       ! logical false
+  v4 = t, f,
+       t
+  v5 = 2*t, f
+  v6 = 1, t, t = 3, f = 4
+/
+    }
+    nml = FortIO::Namelist.parse(input)
+    is_asserted_by { nml[:example][:v1] == [true, false] }
+    is_asserted_by { nml[:example][:v2] == [true, true, true, true] }
+    is_asserted_by { nml[:example][:v3] == [false, false, false, false] }
+    is_asserted_by { nml[:example][:v4] == [true, false, true] }
+    is_asserted_by { nml[:example][:v5] == [true, true, false] }
+    is_asserted_by { nml[:example][:v6] == [1, true] }
+    is_asserted_by { nml[:example][:t] == 3 }
+    is_asserted_by { nml[:example][:f] == 4 }
+  end
+
   example "array of identifier" do 
     input = %{
 &example
