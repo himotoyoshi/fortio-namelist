@@ -36,6 +36,22 @@ HERE
     is_asserted_by { FortIO::Namelist.parse(output) == root }
   end
 
+  example "an array whose first element alone is unassigned can be read back" do
+    root = FortIO::Namelist.parse("&example\n  v1(2) = 1\n  v2 = 2\n/\n")
+    output = FortIO::Namelist.dump(root)
+
+    answer = <<HERE
+&example
+  v1 = , 1,
+  v2 = 2
+/
+HERE
+
+    is_asserted_by { root == {example: {v1: [nil, 1], v2: 2}} }
+    is_asserted_by { output == answer }
+    is_asserted_by { FortIO::Namelist.parse(output) == root }
+  end
+
   example "dumping float" do 
     root = {example: {v1: 1.234567890123456, v2: 0.123456789012345, v3: 1.234567890123456e10}}
     output = FortIO::Namelist.dump(root)

@@ -78,6 +78,8 @@ rule
   rlist : 
                  element
                | NIL       { result = [nil, nil] }
+               | ',' element
+                           { result = [nil].concat(val[1]) }
                | rlist element
                            { result = val[0].concat(val[1]) }
                | rlist ',' element

@@ -254,7 +254,7 @@ module FortIO
   module Namelist
     class Parser < Racc::Parser
 
-module_eval(<<'...end fortran_namelist.y/module_eval...', 'fortran_namelist.y', 128)
+module_eval(<<'...end fortran_namelist.y/module_eval...', 'fortran_namelist.y', 130)
 
   attr_reader :scan_result
 
@@ -327,70 +327,72 @@ module_eval(<<'...end fortran_namelist.y/module_eval...', 'fortran_namelist.y', 
 ##### State transition tables begin ###
 
 racc_action_table = [
-    48,    34,    65,    63,    47,     4,     5,    39,    14,    41,
-    62,    42,    43,    46,    49,    48,    66,    10,    13,    47,
-    15,    13,    39,    29,    41,    30,    42,    43,    46,    49,
-    47,    23,    24,    56,    55,    41,    47,    42,    43,    46,
-    13,    41,    47,    42,    43,    46,    26,    59,    24,    42,
-    43,    46,     4,     5,    21,    10,    13,    18,     4,     5,
-    21,    24,    59,    18,    13,    33,    46,    59,    30,    51,
-     7,    46,     4,     5,    13,    13,    57,    58,    61,    24,
-    24,    68,    70,    51,    74,    75,    51 ]
+    49,    34,    67,    65,    48,     4,     5,    39,    40,    42,
+    64,    43,    44,    47,    50,    49,    68,    24,    14,    48,
+    15,    33,    39,    40,    42,    13,    43,    44,    47,    50,
+    48,    10,    13,    57,    56,    42,    48,    43,    44,    47,
+    26,    42,    48,    43,    44,    47,    24,    42,    48,    43,
+    44,    47,    52,    61,    13,    43,    44,    47,     4,     5,
+    21,    23,    24,    18,     4,     5,    21,    61,    13,    18,
+    29,    47,    30,    13,    61,    10,    13,    30,    47,     7,
+    13,     4,     5,    58,    60,    63,    24,    24,    70,    72,
+    52,    76,    77,    52 ]
 
 racc_action_check = [
-    28,    28,    57,    51,    28,     0,     0,    28,     6,    28,
-    51,    28,    28,    28,    28,    69,    57,     3,     3,    69,
-     7,    21,    69,    21,    69,    21,    69,    69,    69,    69,
-    36,    11,    11,    36,    36,    36,    55,    36,    36,    36,
-    10,    55,    58,    55,    55,    55,    19,    58,    22,    58,
-    58,    58,     9,     9,     9,    16,    16,     9,    25,    25,
-    25,    27,    47,    25,    61,    27,    47,    68,    61,    29,
-     1,    68,     1,     1,    30,    33,    37,    41,    50,    52,
-    53,    60,    62,    63,    70,    72,    74 ]
+    28,    28,    58,    52,    28,     0,     0,    28,    28,    28,
+    52,    28,    28,    28,    28,    71,    58,    27,     6,    71,
+     7,    27,    71,    71,    71,    10,    71,    71,    71,    71,
+    36,     3,     3,    36,    36,    36,    40,    36,    36,    36,
+    19,    40,    56,    40,    40,    40,    22,    56,    60,    56,
+    56,    56,    29,    60,    30,    60,    60,    60,     9,     9,
+     9,    11,    11,     9,    25,    25,    25,    48,    21,    25,
+    21,    48,    21,    63,    70,    16,    16,    63,    70,     1,
+    33,     1,     1,    37,    42,    51,    53,    54,    62,    64,
+    65,    72,    74,    76 ]
 
 racc_action_pointer = [
-     3,    70,   nil,    12,   nil,   nil,     4,    20,   nil,    50,
-    34,    26,   nil,   nil,   nil,   nil,    50,   nil,   nil,    42,
-   nil,    15,    42,   nil,   nil,    56,   nil,    55,    -4,    56,
-    68,   nil,   nil,    69,   nil,   nil,    22,    64,   nil,   nil,
-   nil,    63,   nil,   nil,   nil,   nil,   nil,    49,   nil,   nil,
-    69,    -9,    73,    74,   nil,    28,   nil,    -2,    34,   nil,
-    69,    58,    69,    70,   nil,   nil,   nil,   nil,    54,    11,
-    72,   nil,    76,   nil,    73,   nil,   nil ]
+     3,    79,   nil,    26,   nil,   nil,    14,    20,   nil,    56,
+    19,    56,   nil,   nil,   nil,   nil,    70,   nil,   nil,    36,
+   nil,    62,    40,   nil,   nil,    62,   nil,    11,    -4,    39,
+    48,   nil,   nil,    74,   nil,   nil,    22,    71,   nil,   nil,
+    28,   nil,    70,   nil,   nil,   nil,   nil,   nil,    54,   nil,
+   nil,    76,    -9,    80,    81,   nil,    34,   nil,    -2,   nil,
+    40,   nil,    76,    67,    76,    77,   nil,   nil,   nil,   nil,
+    61,    11,    79,   nil,    83,   nil,    80,   nil,   nil ]
 
 racc_action_default = [
-   -51,   -51,    -2,   -15,    -5,    -6,   -51,   -51,    -1,   -51,
-    -8,   -11,   -12,   -13,    -7,    77,   -15,    -4,   -16,   -51,
-   -18,   -51,    -9,   -10,   -14,   -51,   -17,   -51,   -51,   -51,
+   -52,   -52,    -2,   -15,    -5,    -6,   -52,   -52,    -1,   -52,
+    -8,   -11,   -12,   -13,    -7,    79,   -15,    -4,   -16,   -52,
+   -18,   -52,    -9,   -10,   -14,   -52,   -17,   -52,   -52,   -52,
    -23,    -3,   -19,   -25,   -20,   -21,   -27,   -28,   -29,   -30,
-   -34,   -40,   -36,   -37,   -38,   -39,   -41,   -51,   -43,   -44,
-   -51,   -47,   -24,   -26,   -31,   -51,   -33,   -51,   -51,   -40,
-   -51,   -51,   -51,   -51,   -32,   -45,   -46,   -35,   -51,   -51,
-   -48,   -49,   -51,   -22,   -51,   -42,   -50 ]
+   -52,   -35,   -41,   -37,   -38,   -39,   -40,   -42,   -52,   -44,
+   -45,   -52,   -48,   -24,   -26,   -32,   -52,   -34,   -52,   -31,
+   -52,   -41,   -52,   -52,   -52,   -52,   -33,   -46,   -47,   -36,
+   -52,   -52,   -49,   -50,   -52,   -22,   -52,   -43,   -51 ]
 
 racc_goto_table = [
-    22,    50,    35,    60,    28,    17,    54,     2,     8,     9,
-    19,    27,    20,     1,    16,    67,   nil,   nil,   nil,   nil,
-    52,    31,    25,    53,    72,    64,    19,   nil,    32,   nil,
-   nil,   nil,   nil,   nil,   nil,    71,   nil,   nil,   nil,   nil,
-   nil,   nil,   nil,    73,    69,   nil,    76,   nil,   nil,   nil,
-   nil,    27 ]
+    22,    51,    35,    62,    28,    17,    55,     1,    19,     9,
+    59,    27,    20,     2,     8,    16,    69,   nil,   nil,   nil,
+    53,    31,    25,    54,    19,    74,    66,   nil,    32,   nil,
+   nil,   nil,   nil,   nil,   nil,   nil,   nil,    73,   nil,   nil,
+   nil,   nil,   nil,   nil,   nil,    75,    71,   nil,    78,   nil,
+   nil,   nil,   nil,    27 ]
 
 racc_goto_check = [
-     8,    13,    12,    18,    11,     6,    16,     2,     2,     4,
-     7,     8,    10,     1,     5,    17,   nil,   nil,   nil,   nil,
-     8,     6,     4,     8,    18,    16,     7,   nil,    10,   nil,
-   nil,   nil,   nil,   nil,   nil,    13,   nil,   nil,   nil,   nil,
-   nil,   nil,   nil,    12,    11,   nil,    13,   nil,   nil,   nil,
-   nil,     8 ]
+     8,    13,    12,    18,    11,     6,    16,     1,     7,     4,
+    16,     8,    10,     2,     2,     5,    17,   nil,   nil,   nil,
+     8,     6,     4,     8,     7,    18,    16,   nil,    10,   nil,
+   nil,   nil,   nil,   nil,   nil,   nil,   nil,    13,   nil,   nil,
+   nil,   nil,   nil,   nil,   nil,    12,    11,   nil,    13,   nil,
+   nil,   nil,   nil,     8 ]
 
 racc_goto_pointer = [
-   nil,    13,     7,   nil,     6,     5,    -4,     1,   -10,   nil,
-     3,   -17,   -26,   -28,   nil,   nil,   -30,   -43,   -44,   nil ]
+   nil,     7,    13,   nil,     6,     6,    -4,    -1,   -10,   nil,
+     3,   -17,   -26,   -28,   nil,   nil,   -30,   -44,   -45,   nil ]
 
 racc_goto_default = [
    nil,   nil,   nil,     3,   nil,   nil,   nil,     6,    11,    12,
-   nil,   nil,   nil,   nil,    36,    37,    38,    40,    44,    45 ]
+   nil,   nil,   nil,   nil,    36,    37,    38,    41,    45,    46 ]
 
 racc_reduce_table = [
   0, 0, :racc_error,
@@ -425,29 +427,30 @@ racc_reduce_table = [
   1, 34, :_reduce_none,
   1, 34, :_reduce_30,
   2, 34, :_reduce_31,
-  3, 34, :_reduce_32,
-  2, 34, :_reduce_33,
-  1, 36, :_reduce_34,
-  3, 36, :_reduce_35,
+  2, 34, :_reduce_32,
+  3, 34, :_reduce_33,
+  2, 34, :_reduce_34,
+  1, 36, :_reduce_35,
+  3, 36, :_reduce_36,
   1, 37, :_reduce_none,
   1, 37, :_reduce_none,
   1, 37, :_reduce_none,
   1, 37, :_reduce_none,
   1, 38, :_reduce_none,
   1, 38, :_reduce_none,
-  5, 39, :_reduce_42,
-  1, 35, :_reduce_43,
+  5, 39, :_reduce_43,
   1, 35, :_reduce_44,
-  3, 35, :_reduce_45,
+  1, 35, :_reduce_45,
   3, 35, :_reduce_46,
-  1, 33, :_reduce_47,
-  3, 33, :_reduce_48,
+  3, 35, :_reduce_47,
+  1, 33, :_reduce_48,
   3, 33, :_reduce_49,
-  5, 33, :_reduce_50 ]
+  3, 33, :_reduce_50,
+  5, 33, :_reduce_51 ]
 
-racc_reduce_n = 51
+racc_reduce_n = 52
 
-racc_shift_n = 77
+racc_shift_n = 79
 
 racc_token_table = {
   false => 0,
@@ -653,40 +656,45 @@ module_eval(<<'.,.,', 'fortran_namelist.y', 79)
 
 module_eval(<<'.,.,', 'fortran_namelist.y', 81)
   def _reduce_31(val, _values, result)
-     result = val[0].concat(val[1])
+     result = [nil].concat(val[1])
     result
   end
 .,.,
 
 module_eval(<<'.,.,', 'fortran_namelist.y', 83)
   def _reduce_32(val, _values, result)
-     result = val[0].concat(val[2])
+     result = val[0].concat(val[1])
     result
   end
 .,.,
 
 module_eval(<<'.,.,', 'fortran_namelist.y', 85)
   def _reduce_33(val, _values, result)
-     result = val[0] << nil
+     result = val[0].concat(val[2])
     result
   end
 .,.,
 
-module_eval(<<'.,.,', 'fortran_namelist.y', 88)
+module_eval(<<'.,.,', 'fortran_namelist.y', 87)
   def _reduce_34(val, _values, result)
-     result = [val[0]]
+     result = val[0] << nil
     result
   end
 .,.,
 
 module_eval(<<'.,.,', 'fortran_namelist.y', 90)
   def _reduce_35(val, _values, result)
-     result = repeated_element(val[0], val[2])
+     result = [val[0]]
     result
   end
 .,.,
 
-# reduce 36 omitted
+module_eval(<<'.,.,', 'fortran_namelist.y', 92)
+  def _reduce_36(val, _values, result)
+     result = repeated_element(val[0], val[2])
+    result
+  end
+.,.,
 
 # reduce 37 omitted
 
@@ -698,16 +706,11 @@ module_eval(<<'.,.,', 'fortran_namelist.y', 90)
 
 # reduce 41 omitted
 
-module_eval(<<'.,.,', 'fortran_namelist.y', 104)
-  def _reduce_42(val, _values, result)
-     result = Complex(val[1],val[3])
-    result
-  end
-.,.,
+# reduce 42 omitted
 
-module_eval(<<'.,.,', 'fortran_namelist.y', 107)
+module_eval(<<'.,.,', 'fortran_namelist.y', 106)
   def _reduce_43(val, _values, result)
-     result = [val[0].to_s]
+     result = Complex(val[1],val[3])
     result
   end
 .,.,
@@ -721,7 +724,7 @@ module_eval(<<'.,.,', 'fortran_namelist.y', 109)
 
 module_eval(<<'.,.,', 'fortran_namelist.y', 111)
   def _reduce_45(val, _values, result)
-     result = val[0] << val[2].to_s
+     result = [val[0].to_s]
     result
   end
 .,.,
@@ -733,29 +736,36 @@ module_eval(<<'.,.,', 'fortran_namelist.y', 113)
   end
 .,.,
 
-module_eval(<<'.,.,', 'fortran_namelist.y', 116)
+module_eval(<<'.,.,', 'fortran_namelist.y', 115)
   def _reduce_47(val, _values, result)
-     result = [array_index(val[0])]
+     result = val[0] << val[2].to_s
     result
   end
 .,.,
 
 module_eval(<<'.,.,', 'fortran_namelist.y', 118)
   def _reduce_48(val, _values, result)
-     result = [array_index_range(val[0], val[2])]
+     result = [array_index(val[0])]
     result
   end
 .,.,
 
 module_eval(<<'.,.,', 'fortran_namelist.y', 120)
   def _reduce_49(val, _values, result)
-     result = [array_index(val[0])] + val[2]
+     result = [array_index_range(val[0], val[2])]
     result
   end
 .,.,
 
 module_eval(<<'.,.,', 'fortran_namelist.y', 122)
   def _reduce_50(val, _values, result)
+     result = [array_index(val[0])] + val[2]
+    result
+  end
+.,.,
+
+module_eval(<<'.,.,', 'fortran_namelist.y', 124)
+  def _reduce_51(val, _values, result)
      result = [array_index_range(val[0], val[2])] + val[4]
     result
   end

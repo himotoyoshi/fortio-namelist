@@ -104,6 +104,25 @@ describe "FortIO::Namelist" do
     is_asserted_by { nml[:example][:v1] == ["a","b","c"]  }
   end
 
+  example "array starting with a null value" do
+    input = %{
+&example
+  v1 = , 1
+  v2 = , 1, 2
+  v3 = , 'a'
+  v4 = ,
+       4
+  v5(2) = , 5
+/
+    }
+    nml = FortIO::Namelist.parse(input)
+    is_asserted_by { nml[:example][:v1] == [nil, 1] }
+    is_asserted_by { nml[:example][:v2] == [nil, 1, 2] }
+    is_asserted_by { nml[:example][:v3] == [nil, "a"] }
+    is_asserted_by { nml[:example][:v4] == [nil, 4] }
+    is_asserted_by { nml[:example][:v5] == [nil, nil, 5] }
+  end
+
   example "array of logicals written as bare t and f" do
     input = %{
 &example
