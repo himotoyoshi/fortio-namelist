@@ -26,6 +26,9 @@ FortIO::Namelist.parse("some header text\n&g\n a = 1\n/\ntrailing notes\n")
 # => {g: {a: 1}}
 ```
 
+Such text may contain `&` and `$`. A group starts only where its prefix is the
+first thing on a line, or directly behind the end of another group.
+
 Input with no group at all gives an empty Hash rather than an error:
 
 ```ruby

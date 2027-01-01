@@ -20,7 +20,11 @@ Groups
   consistency, so `$name ... &end` is accepted.
 * Group names are case-insensitive and become lowercase Symbols.
 * Anything outside of a group is ignored — headers, trailing notes, job card
-  text around the namelist all cost you nothing.
+  text around the namelist all cost you nothing. A group starts where `&` or
+  `$` is the first thing on a line (blanks aside) or directly follows the end
+  of another group, so an `&` or a `$` inside a line of text (`R&D`, `$HOME`)
+  is just text. The other side of that rule: a group that begins after other
+  text on the same line is not seen.
 * A group with no variables is valid and yields an empty Hash.
 * If the same group name appears twice, the later definition wins.
 

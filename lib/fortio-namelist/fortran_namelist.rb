@@ -317,7 +317,6 @@ module FortIO::Namelist
     else
       text = input.read
     end
-    return {} unless text =~ /[\$&]/
     reader = FortIO::Namelist::Reader.new(text)
     case group
     when Array
@@ -353,7 +352,6 @@ module FortIO::Namelist
     else
       text = input.read
     end
-    return [] unless text =~ /[\$&]/
     parser = FortIO::Namelist::Parser.new
     parser.parse(text)
     parser.scan_result

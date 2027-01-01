@@ -18,7 +18,7 @@ rule
 
   namelist : 
                  namelist group
-               | group
+               |
 
   group :
                  group_header separator varlist separator group_end
@@ -295,14 +295,21 @@ module FortIO::Namelist
     def yylex
       while @s.rest?
         unless @in_namelist
-          case
-          when @s.scan(/\A([\$&])/)              ### {$|&}
+          ###
+          ### Outside of a group the scanner is always at the start of a
+          ### line or just behind the end of a group. A group starts here
+          ### only if its prefix is the first thing on the line; any other
+          ### text is skipped up to the end of the line, so an & or a $ in
+          ### the middle of a sentence does not open a group.
+          ###
+          if @s.scan(/\A[ \t]*([\$&])/)          ### {$|&}
             @in_namelist = "dummy"
             return [
-              @s[0], 
+              @s[1], 
               nil
             ]
-          when @s.scan(/\A[^\$&]/)
+          else
+            @s.scan(/\A[^\n]*\n?/)
             next
           end       
         else

@@ -350,4 +350,40 @@ describe "FortIO::Namelist edge cases" do
 
   end
 
+  # --- グループ外のテキスト ---
+
+  context "text outside of groups" do
+
+    example "ampersand and dollar inside a line of text are ignored" do
+      input = "R&D notes, cost $5\n&a\n  v1 = 1\n/\n! see &other and $HOME for more\n&b\n  v2 = 2\n/ trailing & text\nbye & thanks\n"
+      nml = FortIO::Namelist.parse(input)
+      answer = {a: {v1: 1}, b: {v2: 2}}
+      is_asserted_by { nml == answer }
+    end
+
+    example "scan line numbers with such text around the groups" do
+      input = "R&D notes\n&a\n  v1 = 1\n/ x & y\n\n&b\n  v2 = 2\n/\n"
+      result = FortIO::Namelist.scan(input)
+      is_asserted_by { result[0] == { group: :a, lines: 2..4, variables: [{ name: "v1", lineno: 3 }] } }
+      is_asserted_by { result[1] == { group: :b, lines: 6..8, variables: [{ name: "v2", lineno: 7 }] } }
+    end
+
+    example "groups on one line, and an indented group" do
+      nml = FortIO::Namelist.parse("&a v1=1 / &b v2=2 &end $c v3=3 /\n  \t&d v4=4 /\n")
+      answer = {a: {v1: 1}, b: {v2: 2}, c: {v3: 3}, d: {v4: 4}}
+      is_asserted_by { nml == answer }
+    end
+
+    example "text with an ampersand but no group" do
+      is_asserted_by { FortIO::Namelist.parse("R&D only, no group here\n") == {} }
+      is_asserted_by { FortIO::Namelist.scan("R&D only, no group here\n") == [] }
+    end
+
+    example "asking for a group when the input has none raises" do
+      expect { FortIO::Namelist.parse("nothing here", group: "grid") }.to raise_error(RuntimeError, /no definition of namelist group 'grid'/)
+      expect { FortIO::Namelist.parse("R&D", group: "grid") }.to raise_error(RuntimeError, /no definition of namelist group 'grid'/)
+    end
+
+  end
+
 end
