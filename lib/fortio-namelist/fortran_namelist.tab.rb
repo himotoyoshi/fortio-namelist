@@ -110,7 +110,7 @@ module FortIO::Namelist
           when @s.scan(/\A[+-]?(\d+)\.(\d+)?([ED][+-]?(\d+))?/i) ### float
             return [                              ### 1.2E+3, 1.E+3, 1.2E3
               :FLOAT,                             ### 1.2, 1.
-              @s[0].sub(/D/i,'e').sub(/\.e/,".0e").to_f
+              @s[0].sub(/D/i,'e').sub(/\.e/i,".0e").to_f
             ]
           when @s.scan(/\A[+-]?\.(\d+)([ED][+-]?(\d+))?/i)       ### float
             return [                              ### .2E+3, -.2E+3, .2E3

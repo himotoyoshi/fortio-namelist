@@ -89,6 +89,28 @@ describe "FortIO::Namelist" do
     is_asserted_by { nml[:example][:v1] == 1.0  }
   end
 
+  example "float with an exponent and no fraction digits" do
+    input = %{
+&example
+  v1 = 1.e5
+  v2 = 1.E5
+  v3 = 1.d5
+  v4 = 1.D5
+  v5 = 2.E-2
+  v6 = -3.E+2
+  v7 = 4.5E3
+/
+    }
+    nml = FortIO::Namelist.parse(input)
+    is_asserted_by { nml[:example][:v1] == 100000.0 }
+    is_asserted_by { nml[:example][:v2] == 100000.0 }
+    is_asserted_by { nml[:example][:v3] == 100000.0 }
+    is_asserted_by { nml[:example][:v4] == 100000.0 }
+    is_asserted_by { nml[:example][:v5] == 0.02 }
+    is_asserted_by { nml[:example][:v6] == -300.0 }
+    is_asserted_by { nml[:example][:v7] == 4500.0 }
+  end
+
   example "string" do 
     input = %{
 &example
