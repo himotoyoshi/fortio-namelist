@@ -218,7 +218,7 @@ module FortIO::Namelist
         case array_style
         when "index"
           value.each_with_index do |e, i|
-            if e
+            unless e.nil?
               list << ["#{ident}(#{i+1})", format_element(e, **format_options)]
             end
           end

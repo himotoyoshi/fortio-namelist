@@ -3,6 +3,22 @@ require "rspec-power_assert"
 
 describe "FortIO::Namelist" do
   
+  example "indexed arrays keep false values and skip unassigned elements" do
+    root = {example: {flags: [false, true, nil, false]}}
+    output = FortIO::Namelist.dump(root, array_style: 'index')
+
+    answer = <<HERE
+&example
+  flags(1) = .false.,
+  flags(2) = .true.,
+  flags(4) = .false.
+/
+HERE
+
+    is_asserted_by { output == answer }
+    is_asserted_by { FortIO::Namelist.parse(output) == root }
+  end
+
   example "dumping float" do 
     root = {example: {v1: 1.234567890123456, v2: 0.123456789012345, v3: 1.234567890123456e10}}
     output = FortIO::Namelist.dump(root)
