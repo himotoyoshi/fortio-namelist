@@ -51,6 +51,12 @@ An array subscript below 1, a subscript range that ends before it starts, a
 negative repeat count, or a subscript or repeat count larger than
 `FortIO::Namelist.max_array_size` (one million by default).
 
+### `namelist parse error: N values for the M elements of subscript range ...`
+
+A definition such as `v(2:3) = 7, 8, 9` gives a range more values than it has
+elements. Widen the range or drop the extra values. Fewer values than elements
+is fine; the remaining elements are left as they were.
+
 The cap exists because a variable occupies a Ruby Array as long as its highest
 subscript: without it, `v(1000000000) = 1` would make a thirty byte input
 allocate eight gigabytes. If your files genuinely contain arrays that large,

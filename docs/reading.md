@@ -126,6 +126,17 @@ FortIO::Namelist.parse("&g\n v = 3*1.5\n/")     # 3*1.5 means "1.5 three times"
 # => {g: {v: [1.5, 1.5, 1.5]}}
 ```
 
+A range may be given fewer values than it has elements; the rest keep what they
+had, as in Fortran. More values than elements is a parse error:
+
+```ruby
+FortIO::Namelist.parse("&g\n v = 1, 2, 3, 4, 5\n v(2:4) = 9\n/")
+# => {g: {v: [1, 9, 3, 4, 5]}}
+
+FortIO::Namelist.parse("&g\n v(2:3) = 7, 8, 9\n/")
+# RuntimeError: namelist parse error: 3 values for the 2 elements of subscript range 2:3 ...
+```
+
 A single value stays a scalar — it does not become a one-element Array. If a
 variable may be either, normalize it yourself:
 

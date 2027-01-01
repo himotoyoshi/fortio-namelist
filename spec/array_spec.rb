@@ -92,6 +92,55 @@ describe "FortIO::Namelist" do
     is_asserted_by { nml[:example][:v4] == [false]*5  }
   end
 
+  example "subscripted assignment into an existing array keeps the other elements" do
+    input = %{
+&example
+  v1 = 1,2,3,4,5
+  v1(2:3) = 9
+  v2 = 1,2,3,4,5
+  v2(2:3) = 8,9
+  v3 = 1,2,3,4,5
+  v3(2,3) = 9
+  v4 = 1,2,3,4,5
+  v4(4) = 7,8,9
+  v5(2:4) = 3*0
+  v5(1:3) = 1
+/
+    }
+    nml = FortIO::Namelist.parse(input)
+    is_asserted_by { nml[:example][:v1] == [1,9,3,4,5] }
+    is_asserted_by { nml[:example][:v2] == [1,8,9,4,5] }
+    is_asserted_by { nml[:example][:v3] == [1,9,3,4,5] }
+    is_asserted_by { nml[:example][:v4] == [1,2,3,7,8,9] }
+    is_asserted_by { nml[:example][:v5] == [1,0,0,0] }
+  end
+
+  example "multi-dimensional subscripts store flat from the first subscript" do
+    input = %{
+&example
+  v1(2,3) = 5
+  v2(1,2,3) = 5
+  v3(1:2,3) = 5, 6
+  v4(1:2,1:2) = 1, 2, 3, 4
+/
+    }
+    nml = FortIO::Namelist.parse(input)
+    is_asserted_by { nml[:example][:v1] == [nil,5] }
+    is_asserted_by { nml[:example][:v2] == [5] }
+    is_asserted_by { nml[:example][:v3] == [5,6] }
+    is_asserted_by { nml[:example][:v4] == [1,2,3,4] }
+  end
+
+  example "more values than the subscript range has elements" do
+    input = %{
+&example
+  v1 = 1,2,3,4,5
+  v1(2:3) = 7,8,9
+/
+    }
+    expect { FortIO::Namelist.parse(input) }.to raise_error(RuntimeError, /3 values for the 2 elements of subscript range 2:3/)
+  end
+
   example "array of string" do 
     input = %{
 &example

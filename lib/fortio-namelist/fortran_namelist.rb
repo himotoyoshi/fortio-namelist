@@ -47,16 +47,20 @@ module FortIO::Namelist
               hash[ident].push(*rval)
             end              
           else
-            if array_spec.first.is_a?(Integer) 
-              if rval.size == 1
-                hash[ident][*array_spec] = rval.first
-              else
-                idx = array_spec.first
-                hash[ident][idx..idx+rval.size-1] = *rval
-              end
-            else
-              hash[ident][*array_spec] = rval
-            end
+            #
+            #  The values go into a flat Array, one after another, starting
+            #  at the position the first subscript names: its value, or the
+            #  start of its range. Elements the values do not reach keep
+            #  what they had, as in Fortran. Further subscripts of a
+            #  multi-dimensional variable are not used.
+            #
+            #  Passing the subscripts on to Array#[]= does not do this:
+            #  `a[1, 2] = x` and `a[1..2] = [x]` both replace two elements
+            #  by one.
+            #
+            first = array_spec.first
+            start = first.is_a?(Range) ? first.first : first
+            hash[ident][start, rval.size] = rval
           end        
         else
           if array_spec

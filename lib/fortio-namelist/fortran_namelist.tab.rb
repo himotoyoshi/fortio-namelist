@@ -315,6 +315,25 @@ module_eval(<<'...end fortran_namelist.y/module_eval...', 'fortran_namelist.y', 
   end
 
   #
+  #  `v(2:3) = 1, 2, 3` gives three values to two elements. Storing them
+  #  anyway would overwrite v(4), which the definition does not mention.
+  #  Fewer values than elements are fine: the rest keep what they had.
+  #
+  #  Only a one-dimensional range can be checked this way. The values of a
+  #  multi-dimensional variable are stored flat, and how many of them there
+  #  may be depends on all of its subscripts.
+  #
+  def check_value_count (array_spec, values)
+    range = array_spec.first
+    return unless array_spec.size == 1 and range.is_a?(Range)
+    if values.size > range.size
+      raise Racc::ParseError, "parse error: #{values.size} values for the " \
+                              "#{range.size} elements of subscript range " \
+                              "#{range.first+1}:#{range.last+1}"
+    end
+  end
+
+  #
   #  `n*value` repeats a value n times.
   #
   def repeated_element (count, value)
@@ -634,7 +653,7 @@ module_eval(<<'.,.,', 'fortran_namelist.y', 63)
 
 module_eval(<<'.,.,', 'fortran_namelist.y', 65)
   def _reduce_22(val, _values, result)
-     result = ParamDef.new(val[0].downcase.intern, val[2], val[5]); idx = val[2].map { |v| v.is_a?(Range) ? "#{v.first+1}:#{v.last+1}" : v+1 }; @current_vars << { name: val[0].to_s, lineno: val[0].lineno, index: idx.size == 1 ? idx[0] : idx.join(",") }
+     check_value_count(val[2], val[5]); result = ParamDef.new(val[0].downcase.intern, val[2], val[5]); idx = val[2].map { |v| v.is_a?(Range) ? "#{v.first+1}:#{v.last+1}" : v+1 }; @current_vars << { name: val[0].to_s, lineno: val[0].lineno, index: idx.size == 1 ? idx[0] : idx.join(",") }
     result
   end
 .,.,
