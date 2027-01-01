@@ -31,7 +31,13 @@ module FortIO::Namelist
 
   class Scanner 
   
+    #
+    #  A file written on Windows ends its lines with CR LF. The rules below
+    #  know a line end as LF only, so the text is brought to that form first.
+    #  Lines are neither added nor removed, so line numbers are unaffected.
+    #
     def initialize (text)
+      text = text.gsub("\r\n", "\n") if text.include?("\r\n")
       @s = StringScanner.new(text)
       @counted_pos = 0
       @counted_lines = 0

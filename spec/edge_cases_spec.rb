@@ -325,4 +325,29 @@ describe "FortIO::Namelist edge cases" do
 
   end
 
+  # --- CRLF 改行 ---
+
+  context "CRLF line endings" do
+
+    example "file with CRLF line endings" do
+      input = "header\r\n&example\r\n  v1 = 1, ! comment\r\n       2\r\n  v2 = 'a',\r\n  v3 = t, f\r\n/\r\n&other\r\n  v4 = 4\r\n&end\r\n"
+      nml = FortIO::Namelist.parse(input)
+      answer = {example: {v1: [1, 2], v2: "a", v3: [true, false]}, other: {v4: 4}}
+      is_asserted_by { nml == answer }
+    end
+
+    example "scan reports the same lines for CRLF and LF" do
+      lf = "&example\n  v1 = 1\n\n  v2 = 2\n/\n&other\n  v3 = 3\n/\n"
+      crlf = lf.gsub("\n", "\r\n")
+      is_asserted_by { FortIO::Namelist.scan(crlf) == FortIO::Namelist.scan(lf) }
+    end
+
+    example "continuation lines with CRLF" do
+      input = "&example\r\n  v1 = 1, 2, &\r\n     & 3\r\n/\r\n"
+      nml = FortIO::Namelist.parse(input)
+      is_asserted_by { nml[:example][:v1] == [1, 2, 3] }
+    end
+
+  end
+
 end
