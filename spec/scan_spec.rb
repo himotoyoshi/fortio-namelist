@@ -241,4 +241,25 @@ describe "FortIO::Namelist.scan" do
     is_asserted_by { result[0][:variables][0] == { name: "arr", lineno: 2, index: "3:5" } }
   end
 
+  example "lineno after multibyte characters" do
+    input = <<~NML
+      ! 設定ファイル
+      &config
+        dt = 1   ! 時間刻み幅(秒)
+        dx = 2
+      /
+      &other
+        name = '日本語'
+        x = 1
+      /
+    NML
+    result = FortIO::Namelist.scan(input)
+    is_asserted_by { result[0][:group] == :config }
+    is_asserted_by { result[0][:lines] == (2..5) }
+    is_asserted_by { result[0][:variables] == [{ name: "dt", lineno: 3 }, { name: "dx", lineno: 4 }] }
+    is_asserted_by { result[1][:group] == :other }
+    is_asserted_by { result[1][:lines] == (6..9) }
+    is_asserted_by { result[1][:variables] == [{ name: "name", lineno: 7 }, { name: "x", lineno: 8 }] }
+  end
+
 end

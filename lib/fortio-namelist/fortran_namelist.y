@@ -239,9 +239,13 @@ module FortIO::Namelist
     #  reading a file quadratic in its length. The scanner only ever moves
     #  forward, so only the text passed since the last call has to be counted.
     #
+    #  StringScanner#pos is a byte offset, so the text has to be cut by bytes:
+    #  String#[] counts characters and goes wrong as soon as the input holds a
+    #  multibyte character.
+    #
     def current_lineno
       if @s.pos > @counted_pos
-        @counted_lines += @s.string[@counted_pos...@s.pos].count("\n")
+        @counted_lines += @s.string.byteslice(@counted_pos...@s.pos).count("\n")
         @counted_pos = @s.pos
       end
       return @counted_lines + 1
@@ -249,7 +253,7 @@ module FortIO::Namelist
 
     def debug_info
       lines  = @s.string.split(/\n/)
-      lineno = @s.string[0...@s.pos].split(/\n/).size
+      lineno = @s.string.byteslice(0...@s.pos).count("\n") + 1
       info = ""
       if lineno > 1
         info << format("   %4i: %s\n", lineno-1, lines[lineno-2])

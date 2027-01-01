@@ -301,4 +301,28 @@ describe "FortIO::Namelist edge cases" do
 
   end
 
+  # --- マルチバイト文字 ---
+
+  context "multibyte characters" do
+
+    example "comment with multibyte characters" do
+      input = "&example\n  dt = 1 ! 時間刻み幅(秒)\n  dx = 2\n/\n"
+      nml = FortIO::Namelist.parse(input)
+      is_asserted_by { nml == {example: {dt: 1, dx: 2}} }
+    end
+
+    example "multibyte text before and between groups" do
+      input = "設定ファイル\n&a\n  v1 = 1\n/\nここは無視される\n&b\n  v2 = 'é'\n/\n"
+      nml = FortIO::Namelist.parse(input)
+      answer = {a: {v1: 1}, b: {v2: "é"}}
+      is_asserted_by { nml == answer }
+    end
+
+    example "parse error after multibyte characters points at the right line" do
+      input = "&example\n  v1 = 1 ! 日本語のコメント\n  v2 = = 2\n/\n"
+      expect { FortIO::Namelist.parse(input) }.to raise_error(RuntimeError, /^>>    3:   v2 = = 2$/)
+    end
+
+  end
+
 end
