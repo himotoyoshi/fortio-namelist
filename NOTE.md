@@ -11,13 +11,20 @@ checked against each other.
 ### Arrays of strings
 
     v1 = "a", "b", 'c'  ! array of quoted strings
-    v2 = a, b, c        ! array of unquoted strings
+    v2 = a, b, c,       ! array of unquoted strings (note the trailing comma)
     v3 = a, 0_b, _c     ! array of unquoted strings
 
-However, quoted and unquoted strings cannot be mixed.
+A list of unquoted strings needs a trailing comma. Without it, a word that
+could be a variable name is taken as the start of the next definition when
+it follows a comma. `v3` can be read without one only because `0_b` and `_c`
+cannot be variable names.
 
-    v4 = "a", b, "c"    ! error
-    v5 = "a", 0_b, c    ! error
+    v4 = a, b, c        ! error
+
+Quoted and unquoted strings cannot be mixed.
+
+    v5 = "a", b, "c"    ! error
+    v6 = "a", 0_b, c    ! error
 
 ### Logical literals
 

@@ -78,19 +78,6 @@ The results below were confirmed with 1.5.0 on Ruby 3.4.5.
 
   Without a subscript, `t = 1` can be read.
 
-- **NOTE.md and the tests disagree on arrays of unquoted strings**
-
-      v1 = a, b, c
-
-  NOTE.md says this can be read as an array of unquoted strings, but it
-  actually raises `RuntimeError`, and "array of identifier" in
-  `spec/array_spec.rb` expects the error too.
-  `v1 = a, 0_b, _c` can be read. The reason is that a word after a comma
-  is taken as the name of the next variable. Taking it as a variable name
-  only when `=` or `(` follows would make the input readable, but that
-  does not agree with the test above.
-  Decide which one is the specification, then fix either NOTE.md or the test.
-
 #### Writing
 
 - **An array that ends with nil loses one element in a round trip**
