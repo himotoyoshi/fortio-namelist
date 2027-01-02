@@ -2,23 +2,24 @@
 NOTE
 ----
 
-### グループ名のプレフィックス
+### Prefix of a group name
 
-'&'と'$'が使える。グループの終端を表す'end'のプレフィックスも同様であるが、
-始端と終端のプレフィックスのペアのチェックはしない。
+Both '&' and '$' can be used. The same holds for the prefix of the 'end'
+that closes a group, but the prefixes of the start and the end are not
+checked against each other.
 
-### 文字列の配列
- 
-    v1 = "a", "b", 'c'  ! 引用符あり文字列の配列
-    v2 = a, b, c        ! 引用符なし文字列の配列
-    v3 = a, 0_b, _c     ! 引用符なし文字列の配列
+### Arrays of strings
 
-ただし、引用符あり文字列と引用符なし文字列を混在させることはできない。
+    v1 = "a", "b", 'c'  ! array of quoted strings
+    v2 = a, b, c        ! array of unquoted strings
+    v3 = a, 0_b, _c     ! array of unquoted strings
 
-    v4 = "a", b, "c"    ! エラー 
-    v5 = "a", 0_b, c    ! エラー
+However, quoted and unquoted strings cannot be mixed.
 
-### 論理型リテラル
+    v4 = "a", b, "c"    ! error
+    v5 = "a", 0_b, c    ! error
+
+### Logical literals
 
     v1 = .true.         ! true
     v2 = .t             ! true
@@ -30,4 +31,4 @@ NOTE
     v5 = .f_1           ! false
     v6 = f              ! false
 
-もちろん大文字でもよい。
+Upper case works as well, of course.
