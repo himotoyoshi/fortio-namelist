@@ -71,7 +71,8 @@ Values
 
 Logical literals are generous: anything of the form `.t...`, `.f...` counts, so
 `.t`, `.t_1`, `.TRUE.` are all true. A bare `t` or `f` is logical too — unless
-it is followed by `=`, in which case it is read as a variable named `t`.
+it is being assigned to (`t = 1`, `t(2) = 1`), in which case it is read as a
+variable named `t`.
 
 Comments
 --------

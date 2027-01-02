@@ -32,6 +32,13 @@ module FortIO::Namelist
   class Scanner 
   
     #
+    #  A bare t or f is a logical value, but a variable may be named t or f
+    #  as well. It is the name of a variable when it is being assigned to,
+    #  that is, when an = follows it, with or without a subscript in between.
+    #
+    TF_AS_NAME = /\A[tf][ \t]*(?:\([\d \t,:]*\)[ \t]*)?=/i
+
+    #
     #  A file written on Windows ends its lines with CR LF. The rules below
     #  know a line end as LF only, so the text is brought to that form first.
     #  Lines are neither added nor removed, so line numbers are unaffected.
@@ -170,7 +177,7 @@ module FortIO::Namelist
                 ',', 
                 nil
               ]
-            elsif @s.match?(/\A[tf](?!\w)/i) and not @s.match?(/\A[tf][ \t]*=/i)
+            elsif @s.match?(/\A[tf](?!\w)/i) and not @s.match?(TF_AS_NAME)
               ###
               ### A bare t or f that is not being assigned to is a logical
               ### value (see below), so it is the last value of this list
@@ -218,26 +225,15 @@ module FortIO::Namelist
               :LOGICAL,
               false,
             ]
-          when @s.match?(/\At[^\w]/i)             ### LOGICAL true
-            @s.scan(/\At/i)
-            ms = @s[0]
-            if @s.match?(/\A[ \t]*=/)
+          when @s.match?(/\A[tf][^\w]/i)          ### IDENT or LOGICAL
+            is_name = @s.match?(TF_AS_NAME)
+            ms = @s.scan(/\A[tf]/i)
+            if is_name
               return identifier_token(ms)
             else
               return [
                 :LOGICAL,
-                true,
-              ]
-            end
-          when @s.match?(/\Af[^\w]/i)             ### LOGICAL false
-            @s.scan(/\Af/i)
-            ms = @s[0]
-            if @s.match?(/\A[ \t]*=/)
-              return identifier_token(ms)
-            else
-              return [
-                :LOGICAL,
-                false,
+                ms.downcase == "t",
               ]
             end
           when @s.scan(/\A[a-z]\w*/i)             ### IDENT or LOGICAL

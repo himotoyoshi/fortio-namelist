@@ -78,4 +78,35 @@ describe "FortIO::Namelist" do
     is_asserted_by { nml[:example][:f] == 2 }
   end
 
+  example "variables named t and f with a subscript" do
+    input = %{
+&example
+  t(1) = 1
+  f(2:3) = 2, 3
+  T (2) = 4
+  v1 = 5, t(3) = 6, f(1) = 7
+  v2 = t, f, t(4) = 8
+  g(1,2) = 9, f (4) = 10
+/
+    }
+    nml = FortIO::Namelist.parse(input)
+    is_asserted_by { nml[:example][:t] == [1, 4, 6, 8] }
+    is_asserted_by { nml[:example][:f] == [7, 2, 3, 10] }
+    is_asserted_by { nml[:example][:v1] == 5 }
+    is_asserted_by { nml[:example][:v2] == [true, false] }
+    is_asserted_by { nml[:example][:g] == [9] }
+  end
+
+  example "a bare t or f followed by a complex value stays a logical" do
+    input = %{
+&example
+  v1 = t (1.0,2.0)
+  v2 = 1, f, (3.0,4.0)
+/
+    }
+    nml = FortIO::Namelist.parse(input)
+    is_asserted_by { nml[:example][:v1] == [true, Complex(1.0,2.0)] }
+    is_asserted_by { nml[:example][:v2] == [1, false, Complex(3.0,4.0)] }
+  end
+
 end

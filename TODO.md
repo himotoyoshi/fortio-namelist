@@ -71,13 +71,6 @@ The results below were confirmed with 1.5.0 on Ruby 3.4.5.
   outside of groups is ignored, but one that follows the end of a group
   on the same line is not covered.
 
-- **A variable named `t` or `f` cannot be read with a subscript**
-
-      t(1) = 1        ! error (scanned as the logical value true)
-      f(2) = 1, 2     ! error
-
-  Without a subscript, `t = 1` can be read.
-
 #### Writing
 
 - **An array that ends with nil loses one element in a round trip**
